@@ -8,10 +8,12 @@ import { FirstComponent } from './first/first/first.component';
 import { TopbarComponent } from './Components/topbar/topbar.component';
 
 
+
 const routes: Routes = [
   { path: 'first-component', component: FirstComponent },
   { path: 'LoginComponent', component: LoginComponent},
-  { path: 'TopbarComponent', component: TopbarComponent}
+  { path: 'TopbarComponent', component: TopbarComponent},
+  { path: 'home', component: HomeComponent }
 ];
 
 @NgModule({

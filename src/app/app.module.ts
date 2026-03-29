@@ -14,12 +14,17 @@ import { FirstComponent } from './first/first/first.component';
 import { LoginComponent } from './logins/login/login.component';
 import { TopbarComponent } from './Components/topbar/topbar.component';
 
+import { MatIconModule } from '@angular/material/icon';
+import { CommonModule } from '@angular/common';
+import { HomeComponent } from './home.component';
+
 @NgModule({
   declarations: [
     AppComponent,
     FirstComponent,
     LoginComponent,
     TopbarComponent,
+    HomeComponent
 
     ],
 
@@ -30,6 +35,8 @@ import { TopbarComponent } from './Components/topbar/topbar.component';
     NoopAnimationsModule,
     FormsModule,
     MatFormFieldModule,
+    MatIconModule,
+    CommonModule
 
 
   ],
