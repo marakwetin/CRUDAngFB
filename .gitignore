@@ -35,6 +35,9 @@ chrome-profiler-events*.json
 /connect.lock
 /coverage
 /libpeerconnection.log
+*.log
+ng-serve.log
+ng-serve.err.log
 npm-debug.log
 yarn-error.log
 testem.log
