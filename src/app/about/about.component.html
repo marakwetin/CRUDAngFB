@@ -1,0 +1,45 @@
+<section class="info-page">
+  <div class="info-page-panel">
+    <p class="info-page-kicker">About Us</p>
+    <h1>Built to keep project work structured and accountable.</h1>
+    <p class="info-page-lead">
+      CRUD Jobs is a lightweight Angular and Firebase application for teams that need
+      authentication, live project records, and a clean workflow without excess UI.
+    </p>
+
+    <div class="info-page-grid">
+      <article>
+        <h2>What the app does</h2>
+        <p>
+          It gives signed-in users a dedicated workspace for creating and tracking projects in
+          Firebase Realtime Database with authenticated access control.
+        </p>
+      </article>
+
+      <article>
+        <h2>How the app is built</h2>
+        <p>
+          The application runs on Angular standalone components, Firebase Authentication, and
+          Firebase Hosting, with deployment flows for live and preview environments.
+        </p>
+      </article>
+
+      <article>
+        <h2>Who it is for</h2>
+        <p>
+          Small teams, founders, and internal operations groups that need a straightforward CRUD
+          workflow with reliable user sessions and cloud-hosted persistence.
+        </p>
+      </article>
+    </div>
+
+    <div class="info-page-actions">
+      <a routerLink="/home" class="info-page-link">Back Home</a>
+      @if (user$ | async) {
+        <a routerLink="/dashboard" class="info-page-link info-page-link-primary">Open Dashboard</a>
+      } @else {
+        <a routerLink="/register" class="info-page-link info-page-link-primary">Create Account</a>
+      }
+    </div>
+  </div>
+</section>

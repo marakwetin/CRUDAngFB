@@ -1,0 +1,22 @@
+<header class="app-header">
+  <div class="app-header-inner">
+    <a routerLink="/home" class="app-header-brand">CRUD Jobs</a>
+
+    <nav class="app-header-nav" aria-label="Primary">
+      <a routerLink="/home">Home</a>
+      <a routerLink="/about">About</a>
+      <a routerLink="/terms">Terms</a>
+      @if (user$ | async) {
+        <a routerLink="/dashboard">Dashboard</a>
+      } @else {
+        <a routerLink="/login">Login</a>
+        <a routerLink="/register">Sign Up</a>
+      }
+      <button type="button" class="theme-toggle" (click)="toggleTheme()">
+        @if (theme$ | async; as theme) {
+          {{ theme === 'dark' ? 'Light Mode' : 'Dark Mode' }}
+        }
+      </button>
+    </nav>
+  </div>
+</header>

@@ -1,29 +1,39 @@
 <div class="home-container">
-  <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
+      @if (user$ | async; as user) {
+        <div class="hero-session">
+          <span class="hero-session-text">Signed in as {{ user.displayName || user.email }}</span>
+        </div>
+      }
+
       <h1>Welcome to CRUD Manager</h1>
       <p>A powerful and intuitive data management application</p>
       <div class="hero-buttons">
-        <button routerLink="/login" class="btn btn-primary">Get Started</button>
-        <button routerLink="/dashboard" class="btn btn-secondary">Explore</button>
+        @if (user$ | async) {
+          <button routerLink="/dashboard" class="btn btn-primary">Open Dashboard</button>
+          <button routerLink="/about" class="btn btn-secondary">About Us</button>
+        } @else {
+          <button routerLink="/login" class="btn btn-primary">Get Started</button>
+          <button routerLink="/register" class="btn btn-secondary">Create Account</button>
+        }
       </div>
     </div>
   </section>
 
-  <!-- Features Section -->
   <section class="features">
     <h2>Key Features</h2>
     <div class="features-grid">
-      <div *ngFor="let feature of features" class="feature-card">
+      @for (feature of features; track feature.title) {
+        <div class="feature-card">
         <mat-icon class="feature-icon">{{ feature.icon }}</mat-icon>
         <h3>{{ feature.title }}</h3>
         <p>{{ feature.description }}</p>
-      </div>
+        </div>
+      }
     </div>
   </section>
 
-  <!-- About Section -->
   <section class="about">
     <div class="about-content">
       <h2>About This Application</h2>
@@ -41,10 +51,13 @@
     </div>
   </section>
 
-  <!-- CTA Section -->
   <section class="cta">
     <h2>Ready to Get Started?</h2>
     <p>Sign in to your account and start managing your data today</p>
-    <button routerLink="/login" class="btn btn-large">Login Now</button>
+    @if (user$ | async) {
+      <button routerLink="/dashboard" class="btn btn-large">Go to Dashboard</button>
+    } @else {
+      <button routerLink="/login" class="btn btn-large">Login Now</button>
+    }
   </section>
 </div>

@@ -1,5 +1,5 @@
 import { AsyncPipe, CommonModule, CurrencyPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Observable, of } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
@@ -18,8 +18,11 @@ import { getFirebaseMessage } from '../core/utils/firebase-error.util';
   styleUrls: ['./dashboard.component.css']
 })
 export class DashboardComponent {
-  readonly user$: AuthService['user$'];
+  readonly user$ = inject(AuthService).user$;
   readonly projects$: Observable<Project[]>;
+
+  private readonly authService = inject(AuthService);
+  private readonly projectsService = inject(ProjectsService);
 
   draftProject = {
     name: '',
@@ -31,11 +34,7 @@ export class DashboardComponent {
   errorMessage = '';
   successMessage = '';
 
-  constructor(
-    private authService: AuthService,
-    private projectsService: ProjectsService
-  ) {
-    this.user$ = this.authService.user$;
+  constructor() {
     this.projects$ = this.user$.pipe(
       switchMap(user => (user ? this.projectsService.watchProjects(user.uid) : of([])))
     );

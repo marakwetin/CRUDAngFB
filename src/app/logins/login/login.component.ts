@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth.service';
 import { getFirebaseMessage } from '../../core/utils/firebase-error.util';
@@ -13,39 +13,24 @@ import { getFirebaseMessage } from '../../core/utils/firebase-error.util';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule]
 })
-export class LoginComponent implements OnInit {
-  loginForm!: FormGroup;
+export class LoginComponent {
+  private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
+
+  readonly loginForm: FormGroup = this.fb.nonNullable.group({
+    email: [this.route.snapshot.queryParamMap.get('email') ?? '', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+    rememberMe: [true]
+  });
+
   showPassword = false;
   isLoading = false;
-  rememberMe = false;
   errorMessage = '';
-  successMessage = '';
-
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private authService: AuthService
-  ) {}
-
-  ngOnInit(): void {
-    this.initializeForm();
-  }
-
-  initializeForm(): void {
-    this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      rememberMe: [false]
-    });
-  }
 
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
-  }
-
-  toggleRememberMe(): void {
-    this.rememberMe = !this.rememberMe;
-    this.loginForm.patchValue({ rememberMe: this.rememberMe });
   }
 
   isFieldInvalid(fieldName: string): boolean {
@@ -69,7 +54,6 @@ export class LoginComponent implements OnInit {
 
   async onSubmit(): Promise<void> {
     this.errorMessage = '';
-    this.successMessage = '';
 
     if (this.loginForm.invalid) {
       Object.keys(this.loginForm.controls).forEach(key => {
@@ -83,10 +67,7 @@ export class LoginComponent implements OnInit {
 
     try {
       const { email, password, rememberMe } = this.loginForm.getRawValue();
-      const result = await this.authService.login(email, password, rememberMe);
-      this.successMessage = result.syncWarning
-        ? 'Login successful, but account data could not be fully synced to the database.'
-        : 'Login successful. Redirecting to your dashboard...';
+      await this.authService.login(email, password, rememberMe);
       await this.router.navigate(['/dashboard']);
     } catch (error) {
       this.errorMessage = getFirebaseMessage(error);
@@ -95,45 +76,12 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  async socialLogin(provider: 'Google' | 'GitHub' | 'Apple'): Promise<void> {
-    this.errorMessage = '';
-    this.successMessage = '';
-    this.isLoading = true;
-
-    try {
-      const result = await this.authService.loginWithProvider(provider);
-      this.successMessage = result.syncWarning
-        ? `Signed in with ${provider}, but account data could not be fully synced to the database.`
-        : `Signed in with ${provider}. Redirecting...`;
-      await this.router.navigate(['/dashboard']);
-    } catch (error) {
-      this.errorMessage = getFirebaseMessage(error);
-    } finally {
-      this.isLoading = false;
-    }
-  }
-
-  async forgotPassword(): Promise<void> {
-    this.errorMessage = '';
-    this.successMessage = '';
-
-    const emailControl = this.loginForm.get('email');
-    emailControl?.markAsTouched();
-
-    if (!emailControl?.value || emailControl.invalid) {
-      this.errorMessage = 'Enter your email address first so we can send a reset link.';
-      return;
-    }
-
-    try {
-      await this.authService.resetPassword(emailControl.value);
-      this.successMessage = 'Password reset email sent. Check your inbox.';
-    } catch (error) {
-      this.errorMessage = getFirebaseMessage(error);
-    }
+  goToForgotPassword(): void {
+    const email = this.loginForm.get('email')?.value?.trim();
+    void this.router.navigate(['/forgot-password'], email ? { queryParams: { email } } : undefined);
   }
 
   signUp(): void {
-    this.router.navigate(['/register']);
+    void this.router.navigate(['/register']);
   }
 }

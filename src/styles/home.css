@@ -15,13 +15,29 @@
   align-items: center;
   justify-content: center;
   padding: 100px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--brand-start) 0%, var(--brand-end) 100%);
 }
 
 .home-container .hero-content h1 {
   margin-bottom: 20px;
   font-size: 48px;
   font-weight: 700;
+}
+
+.home-container .hero-session {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.home-container .hero-session-text {
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .home-container .hero-content p {
@@ -84,7 +100,7 @@
 }
 
 .home-container .features {
-  background: #f9f9f9;
+  background: color-mix(in srgb, var(--surface-soft) 92%, #ffffff 8%);
   text-align: center;
 }
 
@@ -93,7 +109,7 @@
 .home-container .cta h2 {
   margin-bottom: 30px;
   font-size: 36px;
-  color: #333333;
+  color: var(--text-primary);
 }
 
 .home-container .features h2 {
@@ -111,14 +127,14 @@
 .home-container .feature-card {
   padding: 40px 20px;
   border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-soft);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .home-container .feature-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 22px 40px rgba(15, 23, 42, 0.14);
 }
 
 .home-container .feature-icon {
@@ -126,23 +142,23 @@
   height: 48px;
   margin-bottom: 20px;
   font-size: 48px;
-  color: #667eea;
+  color: var(--brand-start);
 }
 
 .home-container .feature-card h3 {
   margin-bottom: 15px;
   font-size: 22px;
-  color: #333333;
+  color: var(--text-primary);
 }
 
 .home-container .feature-card p,
 .home-container .about p {
-  color: #666666;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .home-container .about {
-  background: #ffffff;
+  background: transparent;
 }
 
 .home-container .about-content {
@@ -159,7 +175,7 @@
   margin-bottom: 30px;
   font-size: 16px;
   line-height: 1.8;
-  color: #555555;
+  color: var(--text-secondary);
 }
 
 .home-container .tech-stack {
@@ -173,15 +189,15 @@
 
 .home-container .tech-stack li {
   padding: 15px;
-  border-left: 4px solid #667eea;
+  border-left: 4px solid var(--brand-start);
   border-radius: 5px;
-  background: #f9f9f9;
-  color: #333333;
+  background: var(--surface-main);
+  color: var(--text-primary);
 }
 
 .home-container .cta {
   padding: 80px 20px;
-  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  background: linear-gradient(135deg, var(--brand-end) 0%, var(--brand-start) 100%);
 }
 
 .home-container .cta h2 {
@@ -207,6 +223,11 @@
   .home-container .hero-buttons {
     flex-direction: column;
     align-items: center;
+  }
+
+  .home-container .hero-session {
+    flex-direction: column;
+    border-radius: 24px;
   }
 
   .home-container .btn {

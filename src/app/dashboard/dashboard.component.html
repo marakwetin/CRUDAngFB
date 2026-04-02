@@ -1,7 +1,7 @@
 <div class="dashboard-container">
-  <ng-container *ngIf="user$ | async as user; else signedOutState">
+  @if (user$ | async; as user) {
     <section class="dashboard-hero">
-      <div>
+      <div class="dashboard-hero-copy">
         <p class="dashboard-eyebrow">Realtime Database Dashboard</p>
         <h1>Welcome, {{ user.displayName || user.email }}</h1>
         <p class="dashboard-copy">
@@ -9,15 +9,23 @@
           confirm reads and writes are working against your <code>projects/&lbrace;uid&rbrace;</code> path.
         </p>
       </div>
+      <div class="dashboard-hero-actions">
+        <a routerLink="/home" class="dashboard-link dashboard-link-secondary">Home</a>
+        <a routerLink="/terms" class="dashboard-link dashboard-link-muted">Terms</a>
+      </div>
     </section>
 
-    <div *ngIf="errorMessage" class="dashboard-alert dashboard-alert-error">
+    @if (errorMessage) {
+      <div class="dashboard-alert dashboard-alert-error">
       {{ errorMessage }}
-    </div>
+      </div>
+    }
 
-    <div *ngIf="successMessage" class="dashboard-alert dashboard-alert-success">
+    @if (successMessage) {
+      <div class="dashboard-alert dashboard-alert-success">
       {{ successMessage }}
-    </div>
+      </div>
+    }
 
     <section class="dashboard-grid">
       <article class="dashboard-card">
@@ -59,28 +67,32 @@
           </div>
         </div>
 
-        <div class="project-list" *ngIf="projects$ | async as projects">
-          <div class="project-empty" *ngIf="projects.length === 0">
-            No projects yet. Add your first Realtime Database record from the form.
+        @if (projects$ | async; as projects) {
+          <div class="project-list">
+            @if (projects.length === 0) {
+              <div class="project-empty">
+                No projects yet. Add your first Realtime Database record from the form.
+              </div>
+            }
+
+            @for (project of projects; track project.id) {
+              <article class="project-item">
+                <div class="project-item-copy">
+                  <h3>{{ project.name }}</h3>
+                  <p>{{ project.description }}</p>
+                  <small>Budget: {{ project.budget | currency:'USD':'symbol':'1.0-0' }}</small>
+                </div>
+
+                <button type="button" class="project-delete" (click)="deleteProject(project.id)">
+                  Delete
+                </button>
+              </article>
+            }
           </div>
-
-          <article class="project-item" *ngFor="let project of projects">
-            <div class="project-item-copy">
-              <h3>{{ project.name }}</h3>
-              <p>{{ project.description }}</p>
-              <small>Budget: {{ project.budget | currency:'USD':'symbol':'1.0-0' }}</small>
-            </div>
-
-            <button type="button" class="project-delete" (click)="deleteProject(project.id)">
-              Delete
-            </button>
-          </article>
-        </div>
+        }
       </article>
     </section>
-  </ng-container>
-
-  <ng-template #signedOutState>
+  } @else {
     <section class="dashboard-card dashboard-signed-out">
       <p class="dashboard-eyebrow">Authentication Required</p>
       <h1>Sign in to connect to Firebase data</h1>
@@ -90,5 +102,5 @@
       </p>
       <a routerLink="/login" class="dashboard-link">Go to Login</a>
     </section>
-  </ng-template>
+  }
 </div>

@@ -1,0 +1,23 @@
+<footer class="app-footer">
+  <div class="app-footer-inner">
+    <div class="app-footer-brand">
+      <a routerLink="/home" class="app-footer-title">CRUD Jobs</a>
+      <p class="app-footer-copy">
+        Firebase-backed job and project tracking for authenticated teams.
+      </p>
+    </div>
+
+    <nav class="app-footer-links" aria-label="Footer">
+      <a routerLink="/about">About Us</a>
+      <a routerLink="/terms">Terms &amp; Conditions</a>
+      <a routerLink="/home">Home</a>
+      @if (user$ | async) {
+        <a routerLink="/dashboard">Dashboard</a>
+        <button type="button" class="app-footer-logout" (click)="logout()">Log Out</button>
+      } @else {
+        <a routerLink="/login">Login</a>
+        <a routerLink="/register">Register</a>
+      }
+    </nav>
+  </div>
+</footer>

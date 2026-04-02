@@ -164,9 +164,9 @@
           />
           <label for="terms" class="checkbox-label">
             I agree to the
-            <span class="link">Terms of Service</span>
+            <a routerLink="/terms" class="link">Terms &amp; Conditions</a>
             and
-            <span class="link">Privacy Policy</span>
+            <a routerLink="/about" class="link">About Us</a>
           </label>
         </div>
         <span *ngIf="isFieldInvalid('terms')" class="form-error form-error-checkbox">

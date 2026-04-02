@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "deploy:live": "ng build && firebase deploy --only hosting --project crudangfb",
+    "deploy:preview": "ng build && firebase hosting:channel:deploy preview --expires 7d --project crudangfb",
+    "deploy:staging": "ng build && firebase hosting:channel:deploy staging --expires 7d --project crudangfb"
   },
   "private": true,
   "dependencies": {

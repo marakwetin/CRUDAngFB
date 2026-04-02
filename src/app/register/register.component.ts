@@ -8,7 +8,7 @@ import {
   Validators
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/services/auth.service';
 import { getFirebaseMessage } from '../core/utils/firebase-error.util';
@@ -18,7 +18,7 @@ import { getFirebaseMessage } from '../core/utils/firebase-error.util';
   styleUrls: ['register.component.css'],
   templateUrl: 'register.component.html',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule]
+  imports: [CommonModule, ReactiveFormsModule, RouterLink]
 })
 export class RegisterComponent implements OnInit {
   registerForm!: FormGroup;

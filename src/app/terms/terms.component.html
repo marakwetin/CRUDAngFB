@@ -1,0 +1,45 @@
+<section class="info-page">
+  <div class="info-page-panel">
+    <p class="info-page-kicker">Terms &amp; Conditions</p>
+    <h1>Use of the application is governed by basic account and data rules.</h1>
+    <p class="info-page-lead">
+      These terms set clear expectations for account ownership, acceptable use, and how project
+      data is handled inside the application.
+    </p>
+
+    <div class="info-page-grid">
+      <article>
+        <h2>Account responsibility</h2>
+        <p>
+          Users are responsible for the accuracy of account information and for safeguarding access
+          to their credentials and authenticated sessions.
+        </p>
+      </article>
+
+      <article>
+        <h2>Data usage</h2>
+        <p>
+          Project information submitted through the app is stored in Firebase services configured
+          for this project and should be limited to appropriate business data.
+        </p>
+      </article>
+
+      <article>
+        <h2>Acceptable behavior</h2>
+        <p>
+          Users must not attempt unauthorized access, disrupt service availability, or submit
+          malicious content or fraudulent data through the platform.
+        </p>
+      </article>
+    </div>
+
+    <div class="info-page-actions">
+      <a routerLink="/home" class="info-page-link">Back Home</a>
+      @if (user$ | async) {
+        <a routerLink="/dashboard" class="info-page-link info-page-link-primary">Return to Dashboard</a>
+      } @else {
+        <a routerLink="/login" class="info-page-link info-page-link-primary">Go to Login</a>
+      }
+    </div>
+  </div>
+</section>
